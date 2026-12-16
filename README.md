@@ -44,4 +44,4 @@ Everything is in `main.swift` (AppKit + CoreGraphics, no dependencies).
 
 ## License
 
-MIT
+MIT. The app icon is rendered from two CC BY 4.0 models: [MacBook Pro 14"](https://sketchfab.com/3d-models/macbook-pro-14-inch-cc4c925785e548a8ab54ff6aac781bc7) by DPM and [Apple Pro Display XDR](https://sketchfab.com/3d-models/apple-pro-display-xdr-d1df9f232006487c90be4adbf9e61bf4) by CG Asura.
