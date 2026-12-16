@@ -4,8 +4,20 @@ import AppKit
 import CoreGraphics
 import ServiceManagement
 
+/// Portuguese when macOS prefers it, English otherwise.
+let isPortuguese = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
+func tr(_ en: String, _ pt: String) -> String { isPortuguese ? pt : en }
+
 enum Side: String, CaseIterable {
-    case left = "Mac on the left", right = "Mac on the right", above = "Mac above", below = "Mac below"
+    case left, right, above, below
+    var title: String {
+        switch self {
+        case .left: tr("Mac on the left", "Mac à esquerda")
+        case .right: tr("Mac on the right", "Mac à direita")
+        case .above: tr("Mac above", "Mac em cima")
+        case .below: tr("Mac below", "Mac embaixo")
+        }
+    }
     var arrow: String { switch self { case .left: "←"; case .right: "→"; case .above: "↑"; case .below: "↓" } }
 }
 
@@ -143,27 +155,27 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         if displays() == nil {
-            menu.addItem(NSMenuItem(title: "No external display", action: nil, keyEquivalent: ""))
+            menu.addItem(NSMenuItem(title: tr("No external display", "Nenhum monitor conectado"), action: nil, keyEquivalent: ""))
         } else {
             let now = currentSide()
             for side in Side.allCases {
-                let i = NSMenuItem(title: "\(side.arrow)  \(side.rawValue)", action: #selector(choose(_:)), keyEquivalent: "")
+                let i = NSMenuItem(title: "\(side.arrow)  \(side.title)", action: #selector(choose(_:)), keyEquivalent: "")
                 i.target = self; i.representedObject = side.rawValue
                 i.state = side == now ? .on : .off
                 menu.addItem(i)
             }
         }
         menu.addItem(.separator())
-        let prop = NSMenuItem(title: "Proportional mouse", action: #selector(toggleProportional), keyEquivalent: "")
+        let prop = NSMenuItem(title: tr("Proportional mouse", "Mouse proporcional"), action: #selector(toggleProportional), keyEquivalent: "")
         prop.target = self
         prop.state = mouse.enabled ? .on : .off
         menu.addItem(prop)
-        let login = NSMenuItem(title: "Open at login", action: #selector(toggleLogin), keyEquivalent: "")
+        let login = NSMenuItem(title: tr("Open at login", "Abrir ao ligar o Mac"), action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Displace", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: tr("Quit Displace", "Sair do Displace"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     @objc func choose(_ s: NSMenuItem) {
