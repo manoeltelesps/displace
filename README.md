@@ -4,6 +4,8 @@
 
 <p align="center">Tell macOS where your MacBook sits next to your monitor, in one click.</p>
 
+<p align="center"><a href="media/displace.mp4"><img src="media/preview.gif" width="480" alt="Displace demo: the MacBook moves to the right, the mouse gets stuck, one click in the menu bar fixes it and the cursor crosses proportionally"></a><br><sub>Click to watch the video with sound.</sub></p>
+
 ---
 
 Moved your MacBook to the other side of the desk? Instead of opening **System Settings → Displays → Arrange** every time, click the Displace icon in the menu bar and pick an arrow:
